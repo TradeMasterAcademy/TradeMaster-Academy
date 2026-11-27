@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeMaster Academy</title>
+<meta name="description" content="Aprende trading jugando, con dinero ficticio y un coach virtual.">
+<meta name="theme-color" content="#0B1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TradeMaster">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: coach cercano, juego serio; habla en español con términos de broker en inglés
+   IDEA: una academia de bolsillo con un entrenador que te deja fallar y luego te explica
+   PICTURE: Juan (avatar original) y un gráfico de velas que se revela vela por vela
+   COLOUR and TYPE: paleta del brief (azul cielo, verde, rojo, oro) sobre fondo profundo; Sora + Inter
+   LAYOUT: app móvil de una columna, barra de nivel arriba, navegación abajo */
+:root{color-scheme:light dark;--bg:light-dark(#F3F6FA,#0B1220);--sf:light-dark(#FFFFFF,#111C2E);--sf2:light-dark(#E6EDF5,#182740);--ink:light-dark(#0B1220,#F8FAFC);--mut:light-dark(#4F5D72,#94A3B8);--pri:light-dark(#0369A1,#38BDF8);--ok:light-dark(#15803D,#22C55E);--bad:light-dark(#DC2626,#EF4444);--gold:light-dark(#B45309,#FBBF24);--line:light-dark(#D3DCE8,#22324B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;text-wrap:balance;margin:.2em 0 .5em}
+h2{font-size:clamp(22px,5vw,28px)}h3{font-size:18px;margin-top:28px}
+.app{max-width:560px;margin:0 auto;padding:0 16px 96px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.lv{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.lv span{color:var(--mut);font-size:14px}
+.xpb,.bar{height:10px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:8px 0}.xpb i,.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}.bar i{background:var(--pri)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}.chips span{background:var(--sf);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+main{padding-top:18px}
+.juan{display:flex;gap:12px;align-items:flex-start;margin:16px 0}.av{width:56px;height:56px;flex:none}
+.bub{background:var(--sf);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 14px;flex:1}.bub b{font-family:Sora;font-size:14px;color:var(--pri)}.bub p{margin:2px 0 0}
+.juan.good .bub{border-color:var(--ok)}.juan.good .bub b{color:var(--ok)}.juan.warn .bub{border-color:var(--gold)}.juan.warn .bub b{color:var(--gold)}
+.hero{display:block;width:100%;text-align:left;background:var(--pri);color:var(--bg);border:0;border-radius:18px;padding:18px;font:inherit;cursor:pointer}.hero small{opacity:.85}.hero b{display:block;font:700 22px/1.2 Sora,sans-serif;margin:4px 0}
+.card{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;font:inherit;cursor:pointer;min-height:56px}
+.card small{display:block;color:var(--mut);font-size:13px}.card.soon{opacity:.6;cursor:default}.card .st{font-size:13px;color:var(--mut);white-space:nowrap}.card .st.done{color:var(--ok);font-weight:600}
+.btn,.ghost,.opt,.sbtn{font:600 16px Inter,sans-serif;border-radius:12px;min-height:48px;padding:10px 16px;cursor:pointer}
+.btn{display:block;width:100%;background:var(--pri);color:var(--bg);border:0;margin-top:16px}
+.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);margin-top:24px}
+.opts{display:grid;gap:10px}.opt{text-align:left;background:var(--sf);color:var(--ink);border:2px solid var(--line)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--sf))}.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--sf))}
+.lead{font-size:17px}.hint{color:var(--mut);font-size:14px}.mut{color:var(--mut)}.small{font-size:13px;color:var(--mut)}
+.pro{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}.pro summary{cursor:pointer;font-weight:600;color:var(--pri)}
+.lhead{display:flex;align-items:center;gap:12px}.lhead .bar{flex:1}.x{background:none;border:0;color:var(--mut);font-size:20px;width:44px;height:44px;cursor:pointer}
+.world{color:var(--mut);font-size:14px;margin:12px 0 0}
+.cfig{display:block;width:100%;max-width:300px;margin:12px auto}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.tag{font-size:13px;color:var(--mut);white-space:nowrap}
+.fig{position:relative;min-height:300px;background:var(--sf);border:1px solid var(--line);border-radius:14px;overflow:hidden}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stats,.two,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats div,.two div,.grid div{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.stats small,.two small,.grid small{display:block;color:var(--mut);font-size:13px}.stats b,.two b,.grid b{font:600 17px Sora,sans-serif;white-space:nowrap}.two b{font-size:24px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sbtn{background:var(--sf);color:var(--ink);border:1px solid var(--line);padding:10px 6px}.sbtn.buy{background:var(--ok);color:#fff;border:0}.sbtn.sell{background:var(--bad);color:#fff;border:0}
+form{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.risk{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--sf2);font-size:15px}.risk.over{background:color-mix(in srgb,var(--gold) 22%,var(--sf))}.err{color:var(--bad);font-size:14px;min-height:1em}
+.row{display:flex;gap:8px}.row .btn{margin:0;width:auto}
+.fb{list-style:none;padding:0;margin:8px 0}.fb li{padding:8px 0;border-bottom:1px solid var(--line)}.fb .g::before{content:"✓ ";color:var(--ok);font-weight:700}.fb .b::before{content:"✗ ";color:var(--bad);font-weight:700}
+.tree{list-style:none;padding:0;margin:0;border-left:3px solid var(--line);padding-left:16px}.tree li{position:relative;padding:6px 0}.tree li::before{content:"";position:absolute;left:-24px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--sf2);border:2px solid var(--line)}.tree li.d::before{background:var(--ok);border-color:var(--ok)}.tree li.s{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--sf);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:186px;background:none;border:0;color:var(--mut);font:600 14px Inter,sans-serif;padding:12px 4px;min-height:58px;cursor:pointer}nav button[aria-current=page]{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+#toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,20px);opacity:0;background:var(--gold);color:#111;font:700 16px Sora,sans-serif;padding:8px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="juan" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#38BDF8"/><path d="M11 64c2-12 10-18 21-18s19 6 21 18z" fill="#13233D"/><path d="M27 45h10l-5 7z" fill="#FBBF24"/><circle cx="32" cy="28" r="13" fill="#E3A77C"/><path d="M19 27c-1-9 5-14 13-14s14 4 13 13c-3-4-7-6-13-6s-10 2-13 7z" fill="#2B1B12"/><circle cx="27" cy="29" r="1.7" fill="#1B1B1B"/><circle cx="37" cy="29" r="1.7" fill="#1B1B1B"/><path d="M27 34q5 4 10 0" stroke="#7A3E2B" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol></svg>
+<div class="app"><header id="hdr"></header><main id="main"></main></div>
+<nav aria-label="Secciones"><button data-go="home">Inicio</button><button data-go="learn">Aprender</button><button data-go="trade">Simular</button><button data-go="progress">Progreso</button></nav>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s),M=$('#main');
+const $f=v=>(v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='tm_state_v1',DEF={xp:0,cash:1000,streak:0,last:'',done:{},trades:[],runs:0};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const day=o=>new Date(Date.now()-o*864e5).toISOString().slice(0,10);
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1400)};
+function addXP(n){if(n<=0)return;S.xp+=n;if(S.last!==day(0)){S.streak=S.last===day(1)?S.streak+1:1;S.last=day(0)}save();hdr();toast('+'+n+' XP')}
+const LV=[[1,'Market Rookie'],[3,'Market Explorer'],[5,'Candle Apprentice'],[7,'Chart Reader'],[10,'Risk Guardian']];
+const lvl=()=>Math.floor(S.xp/100)+1,lvName=l=>LV.filter(x=>l>=x[0]).pop()[1];
+function hdr(){const l=lvl();$('#hdr').innerHTML=`<div class="lv"><b>Nivel ${l} · ${lvName(l)}</b><span>${S.xp%100}/100 XP</span></div><div class="xpb"><i style="width:${S.xp%100}%"></i></div><div class="chips"><span>Racha: ${S.streak} ${S.streak===1?'día':'días'}</span><span>Capital virtual: ${$f(S.cash)}</span></div>`}
+const juan=(h,m='')=>`<div class="juan ${m}"><svg class="av" aria-hidden="true"><use href="#juan"/></svg><div class="bub"><b>Juan</b><p>${h}</p></div></div>`;
+const FIG=`<svg class="cfig" viewBox="0 0 280 160" role="img" aria-label="Vela alcista con Open, High, Low y Close"><line x1="90" y1="12" x2="90" y2="148" stroke="var(--ok)" stroke-width="3"/><rect x="70" y="42" width="40" height="72" rx="4" fill="var(--ok)"/><g fill="var(--ink)" font-size="13" font-family="Inter"><text x="130" y="17">High: lo más alto</text><text x="130" y="47">Close: cierre</text><text x="130" y="118">Open: apertura</text><text x="130" y="152">Low: lo más bajo</text></g><g stroke="var(--mut)" stroke-dasharray="3 3"><line x1="96" y1="12" x2="125" y2="12"/><line x1="114" y1="42" x2="125" y2="42"/><line x1="114" y1="114" x2="125" y2="114"/><line x1="96" y1="148" x2="125" y2="148"/></g></svg>`;
+const L=[
+{id:'acc',world:'Mundo 1 · Market Explorer',title:'¿Qué es una acción?',min:3,steps:[
+{k:'info',h:'Un pedacito de una empresa',p:'Imagina una pizza gigante cortada en 1,000 porciones. Si compras una, eres dueño de una parte de la pizza. Una <b>acción</b> (stock) funciona igual: es una porción de una empresa.',pro:'Una acción representa una participación en el capital de una empresa pública que cotiza en una bolsa como NYSE o NASDAQ.'},
+{k:'quiz',q:'Una empresa tiene 1,000,000 de acciones y tú compras 1. ¿Qué tienes?',o:['Un préstamo a la empresa','Una pequeña parte de la empresa','Un contrato que garantiza ganancias'],a:1,why:['Eso se parece más a un bono: le prestas dinero y te pagan intereses. La acción te hace dueño.','¡Exacto! Eres dueño de una parte diminuta: 1 de un millón.','Nada en la bolsa garantiza ganancias. Si alguien te lo promete, desconfía.']},
+{k:'info',h:'Bid, Ask y Spread',p:'En el mercado siempre hay dos precios. El <b>Bid</b> es lo máximo que alguien ofrece por comprar. El <b>Ask</b> es lo mínimo que alguien pide por vender. La diferencia entre los dos es el <b>Spread</b>.',pro:'Una Market Order de compra se ejecuta al Ask disponible y una de venta al Bid. En acciones con mucha liquidez el spread suele ser pequeño.'},
+{k:'quiz',q:'Bid: $99.98 · Ask: $100.02. Envías una Market Order de compra. ¿A qué precio aproximado compras?',o:['$99.98','$100.00','$100.02'],a:2,why:['Ese es el precio al que te comprarían a ti si vendieras.','Ese es el punto medio, pero nadie está vendiendo ahí.','Correcto. Compras al Ask: el precio que pide el vendedor.']}]},
+{id:'vela',world:'Mundo 2 · Candle Master',title:'La vela japonesa',min:3,steps:[
+{k:'info',h:'Cuatro precios en una figura',p:'Cada vela cuenta lo que pasó en un período: dónde abrió el precio (<b>Open</b>), lo más alto (<b>High</b>), lo más bajo (<b>Low</b>) y dónde cerró (<b>Close</b>).',fig:1,pro:'Si el Close es mayor que el Open la vela es alcista (verde); si es menor, bajista (roja). Las mechas muestran los extremos que visitó el precio.'},
+{k:'quiz',q:'Una vela abrió en $50, subió a $53, bajó hasta $49 y terminó en $52. ¿Cuál es el Close?',o:['$50','$52','$53'],a:1,why:['$50 es el Open: donde empezó.','Correcto. El Close es donde terminó el período: $52.','$53 es el High: la punta de la mecha de arriba.']},
+{k:'quiz',q:'Verdadero o falso: “Una vela verde grande significa que debes comprar”.',o:['Verdadero','Falso'],a:1,why:['Una vela sola no predice el futuro. Importan el contexto, la tendencia, los soportes y tu plan.','Correcto. Ninguna vela garantiza lo que viene: se interpreta dentro de su contexto.']}]},
+{id:'riesgo',world:'Mundo 5 · Risk Guardian',title:'Stop Loss y tamaño de posición',min:4,steps:[
+{k:'info',h:'Tu cinturón de seguridad',p:'Un <b>Stop Loss</b> es una orden que vende automáticamente si el precio cae hasta el nivel que tú decides. Es como el cinturón de seguridad: no evita el choque, pero limita el daño.',pro:'Un Stop Loss no garantiza el precio exacto: con un gap o con slippage puede ejecutarse peor.'},
+{k:'info',h:'La fórmula que te mantiene en el juego',p:'Primero decides cuánto puedes perder; después, cuántas acciones comprar:<br><b>Acciones = Riesgo máximo ÷ (Entrada − Stop)</b>',pro:'Es común arriesgar entre 0.5% y 2% del capital por operación. En esta academia usamos 1%.'},
+{k:'quiz',q:'Capital: $1,000. Riesgo máximo: 1% ($10). Entrada: $50. Stop: $48. ¿Cuántas acciones como máximo?',o:['20 acciones','5 acciones','10 acciones'],a:1,why:['20 × $2 = $40 de riesgo: cuatro veces tu límite.','Correcto. $10 ÷ ($50 − $48) = 5 acciones.','10 × $2 = $20 de riesgo: el doble de tu límite.']},
+{k:'quiz',q:'¿Un Stop Loss en $48 garantiza que vendes exactamente a $48?',o:['Sí, siempre','No, puede ejecutarse peor si el precio salta'],a:1,why:['Si el precio abre con un gap por debajo de $48, la venta se hace al siguiente precio disponible.','Correcto. Por eso el tamaño de posición importa: si algo sale mal, el daño sigue siendo pequeño.']}]}];
+const WORLDS=[['Market Explorer','acc'],['Candle Master','vela'],['Market Structure'],['Technical Analyst'],['Risk Guardian','riesgo'],['Day Trader'],['Options Explorer'],['Trading Psychology']];
+let view='home',LS=null,T=null,timer=null,ro=null,SAMPLE=null;
+function go(v){stopPlay();view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v?'page':'false'));({home,learn,trade,progress})[v]();window.scrollTo(0,0)}
+function home(){const nx=L.find(l=>!S.done[l.id]);
+M.innerHTML=juan(nx?`¡Hola! Hoy toca <b>${nx.title}</b>, unos ${nx.min} minutos. Aquí equivocarte es gratis: para eso estoy yo.`:'Terminaste las lecciones de esta versión. Ahora, al simulador: ahí se ve la disciplina de verdad.')+
+(nx?`<button class="hero" data-act="les:${nx.id}"><small>${nx.world}</small><b>${nx.title}</b><small>Continuar aprendiendo</small></button>`:`<button class="hero" data-go="trade"><small>Capital virtual: ${$f(S.cash)}</small><b>Abrir el simulador</b><small>Escenario de mercado ficticio</small></button>`)+
+`<h3>Desafío del día</h3><button class="card" data-go="trade"><span>Haz una operación arriesgando 1% o menos<small>Disciplina antes que ganancias</small></span><span class="st">+XP</span></button>
+<h3>Próximamente</h3><div class="card soon"><span>Day Trading Academy<small>Market Replay, VWAP, Opening Range</small></span><span class="st">Pronto</span></div><div class="card soon"><span>Options Lab<small>Calls, puts y gráficos de payoff</small></span><span class="st">Pronto</span></div>
+<p class="small">Educación financiera con dinero ficticio y datos de mercado sintéticos. No es asesoría de inversión ni promete ganancias.</p>`}
+function learn(){M.innerHTML='<h2>Academia</h2>'+L.map(l=>`<button class="card" data-act="les:${l.id}"><span>${l.title}<small>${l.world} · ${l.min} min</small></span><span class="st ${S.done[l.id]?'done':''}">${S.done[l.id]?'Completada':'Empezar'}</span></button>`).join('')+'<h3>Mundos en construcción</h3>'+WORLDS.filter(w=>!w[1]).map(w=>`<div class="card soon"><span>${w[0]}</span><span class="st">Pronto</span></div>`).join('')}
+function openLesson(id){LS={l:L.find(x=>x.id===id),i:0,wrong:false,ans:null,earned:0};stopPlay();view='lesson';drawLesson();window.scrollTo(0,0)}
+function drawLesson(){const{l,i}=LS,st=l.steps[i],pct=Math.round(i/l.steps.length*100);let b;
+if(st.k==='info')b=`<h2>${st.h}</h2><p class="lead">${st.p}</p>${st.fig?FIG:''}<details class="pro"><summary>Explicación profesional</summary><p>${st.pro}</p></details><button class="btn" data-act="next">Continuar</button>`;
+else{const solved=LS.ans===st.a;b=`<h2>${st.q}</h2><div class="opts">${st.o.map((o,k)=>`<button class="opt ${LS.ans===k?(k===st.a?'ok':'bad'):''}" data-act="opt:${k}" ${solved?'disabled':''}>${o}</button>`).join('')}</div>`+(LS.ans==null?'':juan(st.why[LS.ans],solved?'good':'warn')+(solved?'<button class="btn" data-act="next">Continuar</button>':'<p class="hint">Elige otra respuesta. Corregir un error también suma XP.</p>'))}
+M.innerHTML=`<div class="lhead"><button class="x" data-go="learn" aria-label="Salir de la lección">✕</button><div class="bar"><i style="width:${pct}%"></i></div></div><p class="world">${l.world}</p>${b}`}
+function pick(k){const st=LS.l.steps[LS.i];if(LS.ans===st.a)return;LS.ans=k;if(k===st.a){const x=LS.wrong?5:10;LS.earned+=x;addXP(x)}else LS.wrong=true;drawLesson()}
+function next(){LS.i++;LS.ans=null;LS.wrong=false;if(LS.i<LS.l.steps.length){drawLesson();window.scrollTo(0,0);return}
+const l=LS.l,first=!S.done[l.id];if(first){S.done[l.id]=true;LS.earned+=20;addXP(20)}const nx=L.find(x=>!S.done[x.id]);
+M.innerHTML=`<h2>¡Lección completada!</h2>${juan(`Ganaste <b>${LS.earned} XP</b> en <b>${l.title}</b>. ${l.id==='riesgo'&&first?'Ya sabes protegerte, así que te abrí el simulador.':'Lo que más cuenta es entender el porqué.'}`,'good')}`+(nx?`<button class="btn" data-act="les:${nx.id}">Siguiente: ${nx.title}</button>`:'')+(S.done.riesgo?'<button class="btn" data-go="trade">Ir al simulador</button>':'')}
+/* ---------- simulador ---------- */
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function build(segs,seed,p){const r=rng(seed),out=[];for(const[n,end,v]of segs){const st=p;for(let k=1;k<=n;k++){const o=p,c=+(st+(end-st)*k/n+(r()-.5)*v).toFixed(2);out.push({o,c,h:+(Math.max(o,c)+r()*v*.6).toFixed(2),l:+(Math.min(o,c)-r()*v*.6).toFixed(2)});p=c}}return out}
+const HIST=[[5,101.4,.8],[6,98.6,.8],[6,101.5,.8],[6,98.7,.8],[7,100.9,.7]];
+const SC=[{name:'Ruptura con confirmación',fake:false,fut:[[3,103.4,.7],[3,102.6,.7],[7,107,.8],[4,105.8,.8],[6,108.6,.8]]},{name:'Ruptura falsa (fakeout)',fake:true,fut:[[2,103,.7],[3,100.6,.9],[6,97.2,.9],[5,96.6,.8],[7,98.2,.8]]}];
+function newSim(){const sc=SC[S.runs%2],h=build(HIST,7,100),f=build(sc.fut,11+S.runs,h[h.length-1].c);T={sc,c:h.concat(f),n0:h.length,i:h.length-1,pos:null,last:null,form:false,end:null,cap:S.cash,res:Math.max(...h.map(d=>d.h)),sup:Math.min(...h.map(d=>d.l))}}
+function trade(){if(!S.done.riesgo){M.innerHTML='<h2>Simulador</h2>'+juan('Antes de operar, aprende a protegerte. Completa la lección <b>Stop Loss y tamaño de posición</b> y te abro el simulador.','warn')+'<button class="btn" data-act="les:riesgo">Ir a la lección</button>';return}if(!T)newSim();drawSim()}
+const cur=()=>T.c[T.i],lim=()=>T.cap*.01;
+function drawSim(){const d=cur(),p=T.pos,upl=p?(d.c-.02-p.entry)*p.q:0;let panel;
+if(T.end)panel=report();
+else if(T.form){const e=d.c+.02;panel=`<form id="bf"><b>Comprar ACME</b><p class="small">Market Order al Ask: ${$f(e)}. Soporte ${$f(T.sup)} · Resistencia ${$f(T.res)}</p><label for="fq">Cantidad de acciones</label><input id="fq" inputmode="numeric" autocomplete="off"><label for="fs">Stop Loss (precio)</label><input id="fs" inputmode="decimal" autocomplete="off"><label for="ft">Take Profit (opcional)</label><input id="ft" inputmode="decimal" autocomplete="off"><p class="risk" id="rl">Acciones = Riesgo máximo ÷ (Entrada − Stop). Tu límite: ${$f(lim())}.</p><p class="err" id="fe"></p><div class="row"><button class="btn" type="submit">Confirmar compra</button><button class="ghost" type="button" data-act="sim:cancel" style="margin:0">Cancelar</button></div></form>`}
+else if(p)panel=`<p class="small">Posición: ${p.q} acciones a ${$f(p.entry)} · Stop ${p.stop?$f(p.stop):'ninguno'} · TP ${p.tp?$f(p.tp):'ninguno'}</p><div class="acts"><button class="sbtn" data-act="sim:next">Siguiente vela</button><button class="sbtn" data-act="sim:play">${timer?'Pausa':'Play'}</button><button class="sbtn sell" data-act="sim:close">Cerrar</button></div>`;
+else panel=(T.i===T.n0-1?juan(`El precio lleva rato moviéndose entre el soporte y la resistencia. Tú decides: comprar ahora, esperar o ver más velas. Tu límite de riesgo es 1% de tu capital: <b>${$f(lim())}</b>.`):'')+`<div class="acts"><button class="sbtn buy" data-act="sim:buy">Comprar</button><button class="sbtn" data-act="sim:next">Esperar</button><button class="sbtn" data-act="sim:play">${timer?'Pausa':'Play'}</button></div><p class="small">Esperar muestra la siguiente vela. Ventas en corto: próximamente.</p>`;
+M.innerHTML=`<div class="shead"><h2>ACME · escenario ficticio</h2><span class="tag">Vela ${T.i-T.n0+2} de ${T.c.length-T.n0+1}</span></div><div class="fig"><svg id="ch" role="img" aria-label="Gráfico de velas del escenario"></svg></div><div class="stats"><div><small>Precio</small><b>${$f(d.c)}</b></div><div><small>Capital</small><b>${$f(S.cash)}</b></div><div><small>P/L abierto</small><b class="${upl>0?'pos':upl<0?'neg':''}">${p?$f(upl):'—'}</b></div></div>${panel}`;
+if(ro)ro.disconnect();ro=new ResizeObserver(chart);ro.observe($('#ch'));
+if(T.end&&SAMPLE)$('#ask').hidden=false}
+function chart(){const s=$('#ch');if(!s||!T)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const vis=T.c.slice(0,T.i+1),p=T.pos||T.last;
+let lo=Math.min(T.sup,...vis.map(d=>d.l)),hi=Math.max(T.res,...vis.map(d=>d.h));if(p)[p.stop,p.tp,p.entry].forEach(v=>{if(v){lo=Math.min(lo,v);hi=Math.max(hi,v)}});const pd=(hi-lo)*.08;lo-=pd;hi+=pd;
+const R=W-70,y=v=>8+(hi-v)/(hi-lo)*(H-16),cw=R/T.c.length,bw=Math.max(2,cw*.62);
+let g=`<rect x="${(T.i+1)*cw}" y="0" width="${R-(T.i+1)*cw}" height="${H}" fill="var(--sf2)" opacity=".55"/>`;
+vis.forEach((d,k)=>{const x=k*cw+cw/2,up=d.c>=d.o,col=up?'var(--ok)':'var(--bad)';g+=`<line x1="${x}" x2="${x}" y1="${y(d.h)}" y2="${y(d.l)}" stroke="${col}" stroke-width="1.3"/><rect x="${x-bw/2}" y="${y(Math.max(d.o,d.c))}" width="${bw}" height="${Math.max(1.5,Math.abs(y(d.o)-y(d.c)))}" fill="${col}"/>`});
+const lines=[[T.res,'var(--mut)','Resistencia','5 4'],[T.sup,'var(--mut)','Soporte','5 4']];if(p){lines.push([p.entry,'var(--pri)','Entrada','']);if(p.stop)lines.push([p.stop,'var(--bad)','Stop','3 3']);if(p.tp)lines.push([p.tp,'var(--ok)','Take Profit','3 3'])}
+const lab=lines.map(l=>({v:l,y:y(l[0])})).sort((a,b)=>a.y-b.y);for(let k=1;k<lab.length;k++)if(lab[k].y-lab[k-1].y<13)lab[k].y=lab[k-1].y+13;
+lab.forEach(({v,y:ly})=>{const yy=y(v[0]);g+=`<line x1="0" x2="${R}" y1="${yy}" y2="${yy}" stroke="${v[1]}" stroke-width="1.2" stroke-dasharray="${v[3]}"/><text x="${R+5}" y="${ly+4}" fill="${v[1]}" font-size="${W<420?10:11}" font-family="Inter">${W<420?v[2].split(' ')[0].slice(0,7):v[2]}</text>`});
+if(p&&p.idx!=null){const x=p.idx*cw+cw/2,yy=y(p.entry)+14;g+=`<path d="M${x} ${yy-8}l-5 9h10z" fill="var(--pri)"/>`}
+s.innerHTML=g}
+function stopPlay(){if(timer){clearInterval(timer);timer=null}}
+function step(){if(!T||T.end){stopPlay();return}T.i++;const d=cur(),p=T.pos;
+if(p){if(p.stop&&d.l<=p.stop)return exit(Math.min(d.o,p.stop),'stop');if(p.tp&&d.h>=p.tp)return exit(Math.max(d.o,p.tp),'tp')}
+if(T.i>=T.c.length-1){if(p)return exit(d.c-.02,'end');return finish(null)}drawSim()}
+function exit(px,why){const p=T.pos;Object.assign(p,{exit:px,why,pnl:+((px-p.entry)*p.q).toFixed(2)});T.last=p;T.pos=null;finish(p)}
+function buy(){const e=+(cur().c+.02).toFixed(2),q=parseInt($('#fq').value,10),sv=$('#fs').value.trim(),tv=$('#ft').value.trim(),st=sv?+sv:null,tp=tv?+tv:null,fe=$('#fe');
+if(!(q>=1))return fe.textContent='Escribe una cantidad de al menos 1 acción.';if(q*e>S.cash)return fe.textContent=`No te alcanza el capital: necesitas ${$f(q*e)}.`;
+if(sv&&!(st>0&&st<e))return fe.textContent='En una compra, el Stop Loss va por debajo del precio de entrada.';if(tv&&!(tp>e))return fe.textContent='El Take Profit de una compra va por encima del precio de entrada.';
+T.pos={q,entry:e,stop:st,tp,idx:T.i};T.form=false;drawSim()}
+function riskLine(){const e=cur().c+.02,q=parseInt($('#fq').value,10)||0,st=parseFloat($('#fs').value),rl=$('#rl');let t,over=false;
+if(!q)t=`Acciones = Riesgo máximo ÷ (Entrada − Stop). Tu límite: ${$f(lim())}.`;else if(!(st>0&&st<e)){t=`Costo: ${$f(q*e)}. Sin un Stop Loss válido, tu riesgo no tiene límite definido.`;over=true}
+else{const r=q*(e-st);over=r>lim()+.005;t=`Costo: ${$f(q*e)} · Riesgo si toca el stop: ${$f(r)} (${(r/T.cap*100).toFixed(1)}% de tu capital). Límite: ${$f(lim())}.`}rl.textContent=t;rl.classList.toggle('over',over)}
+function finish(p){stopPlay();const L1=lim(),good=[],bad=[];let sc=0,risk=0,head,rec='';
+if(!p){if(T.sc.fake){sc=90;good.push('Esperaste y la ruptura resultó falsa. No operar también protege tu capital.')}else{sc=60;good.push('No arriesgaste dinero sin un plan.');bad.push('Hubo una ruptura confirmada: varios cierres por encima de la resistencia. Puedes practicar entrar con un stop pequeño.')}}
+else{risk=p.stop?p.q*(p.entry-p.stop):p.q*p.entry;
+if(p.stop){sc+=30;good.push('Pusiste Stop Loss antes de entrar.')}else bad.push('Entraste sin Stop Loss: tu pérdida posible no tenía límite.');
+if(p.stop&&risk<=L1+.005){sc+=30;good.push(`Arriesgaste ${$f(risk)}, dentro de tu límite de ${$f(L1)}.`)}else bad.push(p.stop?`Arriesgaste ${$f(risk)} cuando tu límite era ${$f(L1)} (1%).`:`Sin stop, los ${$f(risk)} que invertiste estaban en riesgo.`);
+if(p.entry>T.res){sc+=20;good.push('Esperaste confirmación: entraste con el precio por encima de la resistencia.')}else bad.push('Entraste dentro del rango, antes de que hubiera una ruptura.');
+if(p.why==='stop'){sc+=10;good.push('Tu stop hizo su trabajo y cortó la pérdida.')}else if(p.why==='tp'){sc+=10;good.push('Saliste en tu objetivo, tal como lo planeaste.')}else sc+=5;sc+=10;
+if(!p.stop||risk>L1+.005)rec='<button class="btn" data-act="les:riesgo">Repasar: Stop Loss y tamaño de posición</button>';else if(p.entry<=T.res)rec='<p class="small">Para practicar después: Mundo 3 · Breakout or Fakeout (próximamente).</p>'}
+const pnl=p?p.pnl:0;
+if(!p)head=T.sc.fake?'Muy bien. La ruptura era falsa y esperar te ahorró una pérdida. Saber cuándo NO operar es una habilidad.':'Esperaste todo el escenario. Prudente, pero dejaste pasar una ruptura confirmada.';
+else if(pnl>0&&sc<60)head=`Ganaste ${$f(pnl)}, pero con mala gestión. Esta vez el mercado te perdonó; no siempre lo hará.`;
+else if(pnl<=0&&sc>=80)head=`Perdiste ${$f(-pnl)}, pero hiciste casi todo bien. Así se ve una buena operación perdedora: pequeña y controlada.`;
+else if(sc>=80)head='¡Operación de manual! Plan, riesgo controlado y buena ejecución.';
+else head='Revisemos lo que pasó. Cada error aquí es una lección que no te cuesta dinero real.';
+S.cash=+(S.cash+pnl).toFixed(2);S.runs++;S.trades.unshift({d:day(0),n:T.sc.name,sc,pnl});S.trades=S.trades.slice(0,30);save();
+T.end={p,sc,pnl,good,bad,head,rec,risk};addXP(Math.round(sc/5));hdr();drawSim();window.scrollTo(0,0)}
+function report(){const e=T.end;return`<div class="two"><div><small>Resultado financiero</small><b class="${e.pnl>0?'pos':e.pnl<0?'neg':''}">${e.pnl>0?'+':''}${$f(e.pnl)}</b></div><div><small>Disciplina</small><b>${e.sc}/100</b></div></div><p>Escenario revelado: <b>${T.sc.name}</b></p>${juan(e.head,e.sc>=80?'good':'warn')}<ul class="fb">${e.good.map(t=>`<li class="g">${t}</li>`).join('')}${e.bad.map(t=>`<li class="b">${t}</li>`).join('')}</ul>${e.rec}
+<div id="ask" hidden><label for="aq">Pregúntale a Juan sobre esta operación</label><div class="row"><input id="aq" placeholder="¿Dónde debí poner mi stop?" autocomplete="off"><button class="btn" data-act="ask">Preguntar</button></div><p id="ans" class="bub" hidden></p></div>
+<button class="btn" data-act="sim:new">Nuevo escenario</button>`}
+async function ask(){const q=$('#aq').value.trim(),a=$('#ans');if(!q||!SAMPLE)return;a.hidden=false;a.textContent='Juan está pensando…';const e=T.end,p=e.p;
+const data={escenario:T.sc.name,resistencia:T.res,soporte:T.sup,capital:T.cap,limite_riesgo:lim(),operacion:p?{acciones:p.q,entrada:p.entry,stop:p.stop,take_profit:p.tp,salida:p.exit,motivo_salida:p.why,pnl:p.pnl}:'no operó',puntuacion_disciplina:e.sc};
+const prompt=`Eres Juan, el coach virtual de una app educativa de trading que usa dinero ficticio y datos sintéticos. Responde en español latinoamericano, cálido y directo, en 120 palabras como máximo y sin markdown. Explica conceptos y analiza la operación simulada del alumno. Premia la disciplina por encima de las ganancias. Nunca des recomendaciones sobre inversiones reales ni prometas ganancias.\nDatos de la operación simulada: ${JSON.stringify(data)}\nPregunta del alumno: ${q}`;
+try{await SAMPLE(prompt,{modelTier:'quick',cache:false,onText:({text})=>{a.textContent=text}})}catch(err){if(err&&err.code==='not_granted'){$('#ask').hidden=true;SAMPLE=null}else a.textContent=err&&err.code==='rate_limited'?'Juan necesita un respiro. Intenta en un momento.':'Juan no pudo responder ahora.'}}
+function sim(v){if(v==='next'){stopPlay();step()}else if(v==='play'){if(timer)stopPlay();else timer=setInterval(step,650);if(!T.end)drawSim()}else if(v==='buy'){stopPlay();T.form=true;drawSim()}else if(v==='cancel'){T.form=false;drawSim()}else if(v==='close')exit(+(cur().c-.02).toFixed(2),'manual');else if(v==='new'){T=null;trade();window.scrollTo(0,0)}}
+function progress(){const n=S.trades.length,avg=n?Math.round(S.trades.reduce((a,t)=>a+t.sc,0)/n):0,l=lvl();
+M.innerHTML=`<h2>Tu progreso</h2><div class="grid"><div><small>Nivel</small><b>${l}</b></div><div><small>XP total</small><b>${S.xp}</b></div><div><small>Racha</small><b>${S.streak} d</b></div><div><small>Capital</small><b>${$f(S.cash)}</b></div><div><small>Operaciones</small><b>${n}</b></div><div><small>Disciplina</small><b>${n?avg+'/100':'—'}</b></div></div>
+<h3>Mapa de habilidades</h3><ol class="tree">${WORLDS.map(w=>`<li class="${w[1]?(S.done[w[1]]?'d':''):'s'}">${w[0]}${w[1]?(S.done[w[1]]?' · completado':''):' · próximamente'}</li>`).join('')}</ol>
+<h3>Historial de operaciones</h3>${n?`<table><thead><tr><th>Escenario</th><th class="n">P/L</th><th class="n">Disciplina</th></tr></thead><tbody>${S.trades.map(t=>`<tr><td>${esc(t.n)}<br><span class="small">${esc(t.d)}</span></td><td class="n ${t.pnl>0?'pos':t.pnl<0?'neg':''}">${$f(t.pnl)}</td><td class="n">${t.sc}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Aún no tienes operaciones. El simulador se abre al terminar la lección de riesgo.</p>'}
+<button class="ghost" data-act="reset">Reiniciar progreso</button>`}
+function reset(b){if(b.dataset.c){S=Object.assign({},DEF,{done:{},trades:[]});T=null;save();hdr();go('home');toast('Progreso reiniciado')}else{b.dataset.c=1;b.textContent='Toca otra vez para confirmar'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-go]');if(!b||b.disabled)return;if(b.dataset.go)return go(b.dataset.go);const[a,v]=b.dataset.act.split(':');
+({les:()=>openLesson(v),opt:()=>pick(+v),next,sim:()=>sim(v),ask,reset:()=>reset(b)})[a]()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='bf')buy()});
+document.addEventListener('input',e=>{if(e.target.closest('#bf'))riskLine()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aq')ask()});
+hdr();go('home');
+(async()=>{try{if(window.claude&&window.claude.use)SAMPLE=await window.claude.use('sample')}catch(e){SAMPLE=null}const a=$('#ask');if(a&&SAMPLE)a.hidden=false})();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
